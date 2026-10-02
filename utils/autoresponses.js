@@ -31,3 +31,10 @@ module.exports.autoresponses = {
     ],
   },
 };
+
+const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+module.exports.matchesTrigger = (text, triggers) =>
+  triggers.some(word =>
+    new RegExp(`(?<![a-z0-9])${escapeRegex(word)}(?![a-z0-9])`, "i").test(text)
+  );

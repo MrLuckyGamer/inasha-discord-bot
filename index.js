@@ -8,7 +8,7 @@ const config = {
   guildId: process.env.guildId
 };
 const { updateStats } = require("./commands/serverstats.js");
-const { autoresponses } = require("./utils/autoresponses.js");
+const { autoresponses, matchesTrigger } = require("./utils/autoresponses.js");
 const { isEnabled: isAutoresponseEnabled } = require("./utils/autoresponseStore.js");
 const { getCounting, setCount } = require("./utils/countingStore.js");
 const { parseCountingNumber } = require("./utils/parseNumber.js");
@@ -236,7 +236,7 @@ client.on("messageCreate", async message => {
 
   // === Chat auto-responses (cat/dog etc., toggleable per server) ===
   for (const [type, entry] of Object.entries(autoresponses)) {
-    if (!entry.triggers.some(word => lower.includes(word))) continue;
+    if (!matchesTrigger(lower, entry.triggers)) continue;
     if (!message.guild || !isAutoresponseEnabled(message.guild.id, type)) break;
 
     const replies = entry.replies;
