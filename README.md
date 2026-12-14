@@ -1,7 +1,7 @@
 # Inasha Discord Bot
 
 [![version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/MrLuckyGamer/inasha-discord-bot)
-[![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg?logo=node&logoColor=white)](https://nodejs.org/)
+[![node](https://img.shields.io/badge/node-24.24.0-brightgreen.svg?logo=node&logoColor=white)](https://nodejs.org/)
 [![discord.js](https://img.shields.io/badge/discord.js-%5E14.15.3-7289da.svg)](https://discord.js.org/)
 [![license](https://img.shields.io/badge/license-LICENSED-green.svg)](https://github.com/MrLuckyGamer/inasha-discord-bot/blob/main/LICENSE.md)
 
